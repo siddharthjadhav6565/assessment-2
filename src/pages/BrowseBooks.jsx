@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
-import { allBooks } from "../data/books";
+import { useSelector } from "react-redux";
 import BookCard from "../components/BookCard";
 import "../styles/browse.css";
 
@@ -8,14 +8,14 @@ function BrowseBooks() {
   const { category } = useParams();
   const [search, setSearch] = useState("");
 
-  // Category filtering
+  const books = useSelector((state) => state.books.list);
+
   const filteredByCategory = category
-    ? allBooks.filter(
+    ? books.filter(
         (book) => book.category.toLowerCase() === category.toLowerCase()
       )
-    : allBooks;
+    : books;
 
-  // Search filter
   const finalBooks = filteredByCategory.filter((book) =>
     book.title.toLowerCase().includes(search.toLowerCase()) ||
     book.author.toLowerCase().includes(search.toLowerCase())
@@ -23,12 +23,8 @@ function BrowseBooks() {
 
   return (
     <div className="browse-container">
+      <h1>{category ? `Books in ${category}` : "Browse All Books"}</h1>
 
-      <h1>
-        {category ? `Books in ${category}` : "Browse All Books"}
-      </h1>
-
-      {/* Search Bar */}
       <div className="search-bar">
         <input
           type="text"
@@ -39,7 +35,6 @@ function BrowseBooks() {
         />
       </div>
 
-      {/* Books Grid */}
       <div className="books-grid">
         {finalBooks.length > 0 ? (
           finalBooks.map((book) => (
@@ -49,7 +44,6 @@ function BrowseBooks() {
           <p className="no-books">No books found.</p>
         )}
       </div>
-
     </div>
   );
 }

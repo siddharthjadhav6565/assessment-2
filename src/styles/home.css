@@ -90,3 +90,59 @@
 .details-link:hover {
   text-decoration: underline;
 }
+.home-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome-section {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 40px;
+}
+
+.categories-section,
+.popular-section {
+  margin-bottom: 40px;
+}
+
+.categories-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.category-card {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-weight: bold;
+}
+
+.category-card:hover {
+  background: #eef5ff;
+}
+
+.popular-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  transition: 0.2s;
+}
+
+.book-card:hover {
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
