@@ -1,0 +1,26 @@
+.browse-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.search-bar {
+  margin-bottom: 20px;
+}
+
+.search-input {
+  padding: 10px;
+  width: 280px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.books-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.no-books {
+  font-size: 18px;
+  margin-top: 20px;
+}
